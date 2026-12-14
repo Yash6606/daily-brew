@@ -1,0 +1,69 @@
+{
+  "id": "classic-cold-brew",
+  "category": "cold-brew",
+  "category_label": "Cold Brew",
+  "name": "Daily Brew Classic Cold Brew",
+  "subtitle": "200 ml × 6 pack · Ready to Drink",
+  "price": 540,
+  "mrp": 600,
+  "badge": "Bestseller",
+  "rating": 4.8,
+  "review_count": 312,
+  "caffeine": "~150 mg per bottle",
+  "short_desc": "Steeped cold for 16 hours in small batches. Smooth milk chocolate and mild caramel notes with zero added sugar.",
+  "accent_color": "#3b2416",
+  "benefits": [
+    {
+      "title": "66% Less Acidity",
+      "text": "Slow 16-hour cold extraction produces a smoother, gentler cup that’s easy on your stomach."
+    },
+    {
+      "title": "Zero Added Sugar",
+      "text": "Pure black 100% Arabica coffee with only ~5 kcal per 200 ml bottle and no preservatives."
+    },
+    {
+      "title": "Grab & Pour Ready",
+      "text": "Chill, twist, and sip straight from the bottle—or pour over ice with your favourite milk."
+    }
+  ],
+  "ingredients": "Filtered water, 100% roasted Arabica coffee (Chikmagalur & Coorg estates). Vegan, dairy-free, gluten-free.",
+  "how_to_serve": "Serve chilled at 2–6°C straight from the bottle, or pour 200 ml over ice with 60 ml chilled milk or oat milk.",
+  "faqs": [
+    {
+      "q": "How long does the cold brew last after opening?",
+      "a": "Keep refrigerated at 2–6°C and finish within 7 days of opening."
+    },
+    {
+      "q": "How much caffeine is in one 200 ml bottle?",
+      "a": "One 200 ml bottle of Classic Cold Brew contains about 150 mg of natural caffeine."
+    },
+    {
+      "q": "Is there any sugar or preservative added?",
+      "a": "No—just filtered water and 100% Arabica coffee."
+    },
+    {
+      "q": "Can I drink it warm?",
+      "a": "Yes! Warm gently on the stove or microwave for 45 seconds—do not boil."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Ananya M.",
+      "rating": 5,
+      "city": "Bengaluru",
+      "text": "Smoothest bottled cold brew I’ve tried in India. Zero bitterness even without milk."
+    },
+    {
+      "author": "Rohan K.",
+      "rating": 5,
+      "city": "Mumbai",
+      "text": "Replaced my daily café iced latte completely—saves me time and money every morning."
+    },
+    {
+      "author": "Divya S.",
+      "rating": 4,
+      "city": "Pune",
+      "text": "Clean taste and great glass packaging. Arrived well chilled and unbroken."
+    }
+  ]
+}

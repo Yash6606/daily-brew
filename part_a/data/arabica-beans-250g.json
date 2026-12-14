@@ -1,0 +1,69 @@
+{
+  "id": "arabica-beans-250g",
+  "category": "coffee-beans",
+  "category_label": "Coffee Beans",
+  "name": "Daily Brew Arabica Whole Beans",
+  "subtitle": "250 g · Medium Roast (Chikmagalur)",
+  "price": 399,
+  "mrp": 449,
+  "badge": "Roaster's Pick",
+  "rating": 4.9,
+  "review_count": 267,
+  "caffeine": "~95–120 mg per cup",
+  "short_desc": "Single-origin Indian Arabica roasted fresh in small batches. Notes of dark chocolate, toasted almond, and warm brown sugar.",
+  "accent_color": "#4f2f1c",
+  "benefits": [
+    {
+      "title": "Small-Batch Fresh Roast",
+      "text": "Roasted in small lots and nitrogen-flushed with a one-way degassing valve to lock in aroma."
+    },
+    {
+      "title": "Shade-Grown Estates",
+      "text": "Sourced directly from partner plantations in Chikmagalur & Coorg, Karnataka."
+    },
+    {
+      "title": "Versatile Everyday Roast",
+      "text": "Balanced medium profile shines in French press, pour-over, AeroPress, and home cold brew."
+    }
+  ],
+  "ingredients": "100% roasted Arabica coffee beans. Single-origin, zero chicory, zero additives.",
+  "how_to_serve": "French press: 15 g coarse coffee per 250 ml water, steep 4 min. Home cold brew: 1:8 ratio steeped 12–16 hours.",
+  "faqs": [
+    {
+      "q": "How should I store coffee beans?",
+      "a": "Keep in an airtight container away from sunlight; do not refrigerate. Use within 4 weeks of opening."
+    },
+    {
+      "q": "How long do unopened bags stay fresh?",
+      "a": "Up to 6 months from the roast date printed on the back gusset."
+    },
+    {
+      "q": "What grind options do you offer?",
+      "a": "Whole Bean, Coarse (French Press/Cold Brew), Medium (Pour-Over), and Fine (Moka/Espresso)."
+    },
+    {
+      "q": "Is it 100% Arabica?",
+      "a": "Yes—zero Robusta and zero chicory."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Vikram R.",
+      "rating": 5,
+      "city": "Bengaluru",
+      "text": "Incredible chocolatey bloom on my V60 every single morning."
+    },
+    {
+      "author": "Neha L.",
+      "rating": 5,
+      "city": "Pune",
+      "text": "Fresh roast aroma hits you the second you unseal the bag."
+    },
+    {
+      "author": "Karthik M.",
+      "rating": 5,
+      "city": "Chennai",
+      "text": "Makes awesome homemade cold brew at the 1:8 ratio."
+    }
+  ]
+}

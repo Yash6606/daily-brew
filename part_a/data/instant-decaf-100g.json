@@ -1,0 +1,69 @@
+{
+  "id": "instant-decaf-100g",
+  "category": "instant-coffee",
+  "category_label": "Instant Coffee",
+  "name": "Daily Brew Decaf Instant",
+  "subtitle": "100 g Glass Jar · 97% Caffeine-Free",
+  "price": 349,
+  "mrp": 399,
+  "badge": "Evening Friendly",
+  "rating": 4.7,
+  "review_count": 98,
+  "caffeine": "<3 mg per cup",
+  "short_desc": "Chemical-free water-decaffeinated Arabica instant coffee so you can enjoy rich evening cups without disturbing your sleep.",
+  "accent_color": "#735847",
+  "benefits": [
+    {
+      "title": "Under 3 mg Caffeine",
+      "text": "97% caffeine-free using a gentle, chemical-free water decaffeination process."
+    },
+    {
+      "title": "Full Coffee Taste",
+      "text": "Keeps smooth cocoa and toasted notes—not flat or watery."
+    },
+    {
+      "title": "Anytime Ritual",
+      "text": "Great after dinner, during late-night study sessions, or when cutting back on caffeine."
+    }
+  ],
+  "ingredients": "100% pure water-decaffeinated soluble Arabica coffee. Vegan, gluten-free.",
+  "how_to_serve": "Stir 1.5 tsp into 150 ml hot water (85–90°C) or warm milk.",
+  "faqs": [
+    {
+      "q": "How is it decaffeinated?",
+      "a": "With a chemical-free water decaffeination process."
+    },
+    {
+      "q": "How much caffeine remains?",
+      "a": "Less than 3 mg per cup (about 97% caffeine-free)."
+    },
+    {
+      "q": "Does it taste like real coffee?",
+      "a": "Yes—smooth, rich, and zero bitterness."
+    },
+    {
+      "q": "How should I store it?",
+      "a": "Keep tightly sealed in a cool, dry cupboard and always use a dry spoon."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Ishita G.",
+      "rating": 5,
+      "city": "Mumbai",
+      "text": "Finally a good decaf in India! Enjoying coffee at 9 PM without staring at the ceiling."
+    },
+    {
+      "author": "Deepak A.",
+      "rating": 4,
+      "city": "Pune",
+      "text": "Smooth and comforting with warm milk."
+    },
+    {
+      "author": "Varun S.",
+      "rating": 5,
+      "city": "Hyderabad",
+      "text": "Cannot tell it apart from regular instant coffee."
+    }
+  ]
+}

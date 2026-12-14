@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Small-Batch Indian Coffee Roastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-alt: #F3ECE2;
+      --surface: #FFFFFF;
+      --ink: #1F1713;
+      --ink-soft: #4F433C;
+      --muted: #76685E;
+      --accent: #8B5A2B;
+      --accent-dark: #6E451F;
+      --line: #E3D9CC;
+      --green: #245B3B;
+      --green-bg: #EBF4EE;
+      --red: #8B2626;
+      --red-bg: #F9EBEB;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Offer Banner — smooth infinite boutique marquee ticker */
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    #offerBanner {
+      display: none;
+      background: var(--ink);
+      color: #F4ECE1;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+    }
+    #offerBanner:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      padding: 0 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #C8A27A;
+      display: inline-block;
+    }
+    .marquee-code {
+      color: #E7C8A6;
+      border-bottom: 1px solid #C8A27A;
+      font-weight: 600;
+      padding-bottom: 1px;
+    }
+
+    /* Sticky Minimal Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wordmark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { color: var(--accent); border-color: var(--line); }
+    .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .bag-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Editorial Buttons */
+    .btn {
+      border-radius: 2px;
+      padding: 11px 22px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .btn-primary { background: var(--ink); color: #FBF8F3; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-light { background: #FBF8F3; color: var(--ink); border-color: #FBF8F3; }
+    .btn-light:hover { background: transparent; color: #FBF8F3; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #FBF8F3; }
+    .btn-subtle { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+    .btn-subtle:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Hero — full editorial photograph */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      max-height: 760px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.78);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(24, 15, 10, 0.78) 0%, rgba(24, 15, 10, 0.22) 55%, rgba(24, 15, 10, 0.08) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      color: #FBF8F3;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hero .eyebrow { color: #E4C9A8; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+      line-height: 1.06;
+      margin: 0 0 16px;
+      max-width: 680px;
+    }
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(251, 248, 243, 0.88);
+      max-width: 500px;
+      margin: 0 0 28px;
+      font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Sections */
+    .section { padding: 76px 20px; }
+    .section.alt { background: var(--bg-alt); }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .sec-header h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .sec-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 420px;
+    }
+
+    /* Collection Cards */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .col-card { display: block; }
+    .col-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-alt);
+      margin-bottom: 14px;
+    }
+    .col-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .col-card:hover .col-img img { transform: scale(1.04); }
+    .col-card h3 { font-size: 1.5rem; margin: 0 0 4px; }
+    .col-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 8px; }
+    .text-link {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+    .text-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Product Cards — editorial minimal */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 26px;
+    }
+    .prod-card {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .prod-card:hover { transform: translateY(-3px); }
+    .prod-card:hover .view-cue { color: var(--accent); border-color: var(--accent); }
+    .view-cue {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    /* Smooth backdrop fade for Product Detail modal */
+    #pdpOverlay {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    #pdpOverlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #pdpOverlay .modal {
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .prod-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-alt);
+      margin-bottom: 14px;
+    }
+    .prod-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .prod-card:hover .prod-media img { transform: scale(1.04); }
+    .prod-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(251, 248, 243, 0.92);
+      color: var(--ink);
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .prod-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .prod-card h3 { font-size: 1.45rem; margin: 0 0 4px; line-height: 1.2; }
+    .prod-desc { font-size: 0.87rem; color: var(--ink-soft); margin: 0 0 14px; flex: 1; }
+    .prod-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .price-group { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    .mrp { font-size: 0.84rem; color: var(--muted); text-decoration: line-through; }
+    .prod-btns { display: flex; gap: 8px; }
+    .prod-btns .btn { padding: 8px 14px; font-size: 11px; }
+
+    /* Featured Product Detail (JSON-driven template) */
+    .pdp-tabs {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+      padding-bottom: 2px;
+    }
+    .pdp-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pdp-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .pdp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .pdp-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-alt);
+    }
+    .pdp-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pdp-info h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin: 0 0 6px; line-height: 1.12; }
+    .pdp-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .pdp-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .pdp-price .now { font-size: 1.5rem; font-weight: 600; }
+    .pdp-price .was { font-size: 0.95rem; color: var(--muted); text-decoration: line-through; }
+    .pdp-price .save { font-size: 11px; color: var(--green); background: var(--green-bg); padding: 2px 8px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+    .pdp-benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 40px 0 32px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .pdp-benefits h4 { font-size: 1.18rem; margin: 0 0 6px; }
+    .pdp-benefits p { font-size: 0.86rem; color: var(--muted); margin: 0; }
+    .pdp-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+    .pdp-specs h4 { font-size: 0.8rem; font-family: "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 8px; }
+    .pdp-specs p { font-size: 0.9rem; margin: 0; color: var(--ink-soft); }
+    details.faq {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+    details.faq summary {
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+    }
+    details.faq summary::after { content: "+"; font-size: 1.2rem; color: var(--muted); }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); max-width: 720px; }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text h2 { font-size: clamp(1.9rem, 3vw, 2.7rem); margin: 0 0 16px; line-height: 1.12; }
+    .about-text p { color: var(--ink-soft); margin: 0 0 14px; font-size: 0.95rem; }
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .about-facts strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; color: var(--ink); }
+    .about-facts span { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Reviews — editorial pull quotes */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .rev-item {
+      border-top: 1px solid var(--ink);
+      padding-top: 20px;
+    }
+    .rev-item blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      font-style: italic;
+      color: var(--ink);
+    }
+    .rev-by { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #DDD2C5;
+      padding: 60px 20px 28px;
+    }
+    .foot-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      font-size: 0.88rem;
+    }
+    footer h4 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #A89786;
+      margin: 0 0 14px;
+    }
+    footer a { display: block; margin-bottom: 8px; color: #E8DFD3; }
+    footer a:hover { color: #C8A27A; }
+    .foot-bottom {
+      max-width: 1240px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #9E8E7E;
+    }
+
+    /* Modals & Cart Drawer */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 8, 0.52);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+    }
+    .modal.wide { max-width: 680px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-head h3 { margin: 0; font-size: 1.65rem; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .form-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.92rem;
+      border-radius: 2px;
+    }
+    .form-field input:focus { outline: none; border-color: var(--ink); }
+    .seg-tabs { display: flex; border-bottom: 1px solid var(--line); margin-bottom: 18px; gap: 18px; }
+    .seg-tabs button {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 2px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-tabs button.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .demo-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .demo-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .demo-btn:hover { border-color: var(--ink); }
+    .err-msg { color: var(--red); font-size: 0.82rem; min-height: 18px; margin-bottom: 6px; }
+
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 8, 0.48);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      background: var(--bg);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-left: 1px solid var(--line);
+    }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 12px 0; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-ctrl button { width: 26px; height: 26px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .b-open { background: var(--red-bg); color: var(--red); }
+    .b-resolved { background: var(--green-bg); color: var(--green); }
+    .b-blue { background: #E9EFF7; color: #244B7A; }
+
+    /* Floating assistant button with subtle pulse & float animation */
+    @keyframes bb-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes bb-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(139, 90, 43, 0.45), 0 8px 24px rgba(31, 23, 19, 0.25); }
+      70% { box-shadow: 0 0 0 14px rgba(139, 90, 43, 0), 0 8px 24px rgba(31, 23, 19, 0.25); }
+      100% { box-shadow: 0 0 0 0 rgba(139, 90, 43, 0), 0 8px 24px rgba(31, 23, 19, 0.25); }
+    }
+    .fab-chat {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #FBF8F3;
+      padding: 13px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      z-index: 40;
+      border-radius: 999px;
+      animation: bb-float 3.2s ease-in-out infinite, bb-pulse 2.4s ease-out infinite;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .fab-chat:hover {
+      background: var(--accent);
+      animation-play-state: paused;
+      transform: translateY(-3px) scale(1.03);
+    }
+    .fab-chat .bb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7EE2A8;
+      display: inline-block;
+    }
+    .fab-chat svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+
+    /* Right-side Brew Buddy popup widget */
+    .chat-widget {
+      display: none;
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      width: 420px;
+      max-width: calc(100vw - 24px);
+      height: 600px;
+      max-height: calc(100vh - 110px);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 20px 55px rgba(24, 15, 10, 0.28);
+      overflow: hidden;
+      z-index: 55;
+      flex-direction: column;
+      transform: translateY(14px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .chat-widget.open {
+      display: flex;
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .cw-head {
+      background: var(--ink);
+      color: #FBF8F3;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      white-space: nowrap;
+      gap: 8px;
+    }
+    .cw-head-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cw-head a, .cw-head button {
+      background: none;
+      border: none;
+      color: #E4C9A8;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .cw-head a:hover, .cw-head button:hover { color: #fff; }
+    .chat-widget iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+      overscroll-behavior: contain;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #FBF8F3;
+      padding: 10px 20px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 90;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .collection-grid, .reviews-grid, .pdp-layout, .pdp-benefits, .pdp-specs, .about-grid, .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero { min-height: 62vh; }
+      .section { padding: 52px 16px; }
+    }
+
+    /* Mobile-first polish at 375px width — zero horizontal overflow */
+    @media (max-width: 480px) {
+      body { font-size: 14px; overflow-x: hidden; }
+      #offerBanner { font-size: 11px; padding: 8px 10px; letter-spacing: 0.04em; line-height: 1.35; }
+      .nav-inner { padding: 10px 12px; gap: 8px; }
+      .wordmark { font-size: 1.05rem; letter-spacing: 0.1em; }
+      .nav-actions { gap: 4px; }
+      .icon-btn { padding: 6px 7px; font-size: 12px; gap: 4px; }
+      .icon-btn span:not(.bag-count) { display: none; }
+      .hero { min-height: 56vh; }
+      .hero-content { padding: 28px 16px 40px; }
+      .hero h1 { font-size: 2.15rem; }
+      .hero p { font-size: 0.92rem; margin-bottom: 20px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .section { padding: 40px 14px; }
+      .sec-header { margin-bottom: 22px; gap: 8px; }
+      .prod-grid { grid-template-columns: 1fr; gap: 22px; }
+      .prod-btns .btn { padding: 8px 12px; }
+      .about-facts { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .modal { padding: 18px 14px; max-height: 90vh; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .drawer { padding: 16px 14px; }
+      .fab-chat { bottom: 14px; right: 14px; padding: 10px 15px; font-size: 11px; }
+      .chat-widget {
+        bottom: 66px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        height: 70vh;
+        max-height: calc(100vh - 88px);
+      }
+      .foot-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offer Banner (auto-hides outside start_date..end_date from offer.config.json) -->
+  <div id="offerBanner"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="wordmark">Daily Brew</a>
+      <div class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#cold-brew">Cold Brew</a>
+        <a href="#coffee-beans">Beans</a>
+        <a href="#instant-coffee">Instant</a>
+        <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleChatWidget()" title="Brew Buddy Chat">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button class="icon-btn" onclick="openCart()" title="Shopping Bag">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span> <span class="bag-count" id="cartCount">0</span>
+        </button>
+        <span id="authSlot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero">
+    <img src="/static/images/hero.jpg" alt="Daily Brew cold brew coffee poured over ice" />
+    <div class="hero-content">
+      <span class="eyebrow">Chikmagalur &amp; Coorg · Roasted Small-Batch</span>
+      <h1>Slow-steeped coffee for quiet mornings.</h1>
+      <p>Ready-to-drink cold brew, single-origin Arabica beans, and pure freeze-dried instant coffee — crafted with zero added sugar and delivered fresh across India.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-light">Shop Collection</a>
+        <a href="javascript:void(0)" class="btn btn-outline" style="color:#FBF8F3;border-color:#FBF8F3;" onclick="inspectProduct('classic-cold-brew')">Explore Classic Cold Brew</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Our Coffee Collection -->
+  <section id="collection" class="section">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">Our Coffee Collection</span>
+          <h2>Three rituals, one roastery</h2>
+        </div>
+        <p>Every cup starts with shade-grown Indian Arabica sourced directly from partner estates in Karnataka.</p>
+      </div>
+      <div class="collection-grid">
+        <a href="#cold-brew" class="col-card">
+          <div class="col-img"><img src="/static/images/classic-cold-brew.jpg" alt="Daily Brew Cold Brew" /></div>
+          <h3>Cold Brew</h3>
+          <p>Steeped cold for 16 hours. Bottled in glass in Classic, Hazelnut, and Vanilla.</p>
+          <span class="text-link">Browse Cold Brew</span>
+        </a>
+        <a href="#coffee-beans" class="col-card">
+          <div class="col-img"><img src="/static/images/arabica-beans-250g.jpg" alt="Daily Brew Coffee Beans" /></div>
+          <h3>Coffee Beans</h3>
+          <p>Freshly roasted whole beans or precision-ground for your home setup.</p>
+          <span class="text-link">Browse Coffee Beans</span>
+        </a>
+        <a href="#instant-coffee" class="col-card">
+          <div class="col-img"><img src="/static/images/instant-classic-100g.jpg" alt="Daily Brew Instant Coffee" /></div>
+          <h3>Instant Coffee</h3>
+          <p>100% pure soluble coffee in reusable glass jars — classic or decaf.</p>
+          <span class="text-link">Browse Instant Coffee</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cold Brew -->
+  <section id="cold-brew" class="section alt">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">Ready to Drink</span>
+          <h2>Cold Brew</h2>
+        </div>
+        <p>Low-acid, unsweetened, and ready to pour over ice straight from the fridge.</p>
+      </div>
+      <div id="coldBrewGrid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Coffee Beans -->
+  <section id="coffee-beans" class="section">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">Small-Batch Roasted</span>
+          <h2>Coffee Beans</h2>
+        </div>
+        <p>Packed with nitrogen and a one-way valve to preserve aroma from roast to cup.</p>
+      </div>
+      <div id="beansGrid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- 5. Instant Coffee -->
+  <section id="instant-coffee" class="section alt">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">Ready in Seconds</span>
+          <h2>Instant Coffee</h2>
+        </div>
+        <p>Pure Arabica with zero chicory and zero preservatives, crafted for hot or iced cups.</p>
+      </div>
+      <div id="instantGrid" class="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. About Our Brand -->
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div class="about-img">
+        <img src="/static/images/about_brand.jpg" alt="Daily Brew artisan pour-over roastery" />
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">About Our Brand</span>
+        <h2>Honest Indian coffee, roasted without shortcuts.</h2>
+        <p>Daily Brew began in Bengaluru with a simple frustration: good café coffee shouldn't take twenty minutes, and bottled coffee shouldn't taste like syrup.</p>
+        <p>We partner directly with shade-grown estates in Chikmagalur and Coorg, steep our cold brew slowly for 16 hours, and ship in recyclable glass and plastic-free honeycomb sleeves.</p>
+        <div class="about-facts">
+          <div><strong>16 hrs</strong><span>Cold steep time</span></div>
+          <div><strong>100%</strong><span>Pure Arabica</span></div>
+          <div><strong>0 g</strong><span>Added sugar</span></div>
+          <div><strong>Small-Batch</strong><span>Roasted fresh</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Customer Reviews -->
+  <section id="reviews" class="section alt">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow">Customer Reviews</span>
+          <h2>Notes from morning rituals</h2>
+        </div>
+        <p>Rated 4.8 out of 5 across more than 1,500 Indian households.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-item">
+          <blockquote>“Smoothest bottled cold brew I’ve tried in India. Zero bitterness even without milk or sugar.”</blockquote>
+          <div class="rev-by">Ananya M. · Bengaluru</div>
+        </div>
+        <div class="rev-item">
+          <blockquote>“That roasted hazelnut aroma the moment you twist the cap is unreal. A permanent fridge staple.”</blockquote>
+          <div class="rev-by">Kavya N. · Hyderabad</div>
+        </div>
+        <div class="rev-item">
+          <blockquote>“Fresh Arabica aroma hits you instantly. My morning V60 has never tasted this clean.”</blockquote>
+          <div class="rev-by">Vikram R. · Bengaluru</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Contact & Footer -->
+  <footer id="contact">
+    <div class="foot-grid">
+      <div>
+        <div class="wordmark" style="color:#FBF8F3;margin-bottom:12px;">Daily Brew</div>
+        <p style="margin:0;color:#C2B5A7;max-width:290px;">Small-batch specialty cold brew, roasted coffee beans, and pure instant coffee shipped across India.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#cold-brew">Cold Brew</a>
+        <a href="#coffee-beans">Coffee Beans</a>
+        <a href="#instant-coffee">Instant Coffee</a>
+        <a href="#collection">Full Collection</a>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <a href="/chat">Brew Buddy Assistant</a>
+        <a href="javascript:void(0)" onclick="openMyAccount('orders')">My Orders &amp; Tickets</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="margin:0 0 6px;">hello@dailybrew.example</p>
+        <p style="margin:0 0 6px;">Mon–Sat, 9 AM – 7 PM IST</p>
+        <p style="margin:0;">Indiranagar, Bengaluru</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Daily Brew Roastery</span>
+      <span>Ships in 1–2 business days · Free shipping above ₹499</span>
+    </div>
+  </footer>
+
+  <!-- Floating Brew Buddy button (opens right-side popup widget) -->
+  <button class="fab-chat" onclick="toggleChatWidget()" id="fabChatBtn">
+    <span class="bb-dot"></span>
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Brew Buddy
+  </button>
+
+  <!-- Right-side compact Brew Buddy popup -->
+  <div id="chatWidget" class="chat-widget" aria-label="Brew Buddy Chat">
+    <div class="cw-head">
+      <span>Brew Buddy</span>
+      <div class="cw-head-actions">
+        <a href="/chat" title="Open full page">Expand ↗</a>
+        <button onclick="toggleChatWidget()" title="Close" style="font-size:19px;line-height:1;">×</button>
+      </div>
+    </div>
+    <iframe id="chatWidgetFrame" title="Brew Buddy Assistant"></iframe>
+  </div>
+
+  <!-- Product Detail Modal (JSON-driven Part A template opened from Details buttons) -->
+  <div id="pdpOverlay" class="overlay" onclick="if(event.target===this) closePdp()">
+    <div class="modal wide" style="max-width:860px;">
+      <div class="modal-head">
+        <h3 id="pdpModalTitle">Product Details</h3>
+        <button class="close-btn" onclick="closePdp()">×</button>
+      </div>
+      <div id="pdpContainer"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div id="cartOverlay" class="drawer-overlay" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+      <div class="modal-head">
+        <h3>Your Bag</h3>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems" class="drawer-items"></div>
+      <div style="border-top:1px solid var(--line);padding-top:14px;">
+        <div class="form-field">
+          <label>Promo Code</label>
+          <input id="promoInput" type="text" placeholder="BREW15 (15% off ₹499+)" oninput="renderCart()" />
+        </div>
+        <div class="form-field">
+          <label>Delivery Pincode</label>
+          <input id="pinInput" type="text" maxlength="6" placeholder="560034" />
+        </div>
+        <div id="cartSummary" style="font-size:0.9rem;margin-bottom:12px;"></div>
+        <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign In / Sign Up Modal -->
+  <div id="authOverlay" class="overlay" onclick="if(event.target===this) closeAuth()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Account</h3>
+        <button class="close-btn" onclick="closeAuth()">×</button>
+      </div>
+      <div class="seg-tabs">
+        <button id="authTabLogin" class="active" onclick="setAuthMode('login')">Sign In</button>
+        <button id="authTabSignup" onclick="setAuthMode('signup')">Sign Up</button>
+      </div>
+      <div id="signupFields" style="display:none;">
+        <div class="form-field"><label>Full Name</label><input id="suName" type="text" placeholder="Your name" /></div>
+        <div class="form-field"><label>Phone Number</label><input id="suPhone" type="text" placeholder="9876512345" /></div>
+      </div>
+      <div class="form-field"><label>Username</label><input id="authUser" type="text" placeholder="user1" /></div>
+      <div class="form-field"><label>Password</label><input id="authPass" type="password" placeholder="•••••" onkeydown="if(event.key==='Enter') submitAuth()" /></div>
+      <div id="authErr" class="err-msg"></div>
+      <button class="btn btn-primary" style="width:100%;" id="authSubmitBtn" onclick="submitAuth()">Sign In</button>
+
+      <div class="demo-box">
+        Demo accounts — click any to sign in:
+        <div class="demo-grid">
+          <button class="demo-btn" onclick="quickLogin('user1','user1')"><strong>user1 / user1</strong><br><span style="color:var(--muted)">Asha R · Customer</span></button>
+          <button class="demo-btn" onclick="quickLogin('user2','user2')"><strong>user2 / user2</strong><br><span style="color:var(--muted)">Rohit K · Customer</span></button>
+          <button class="demo-btn" onclick="quickLogin('user3','user3')"><strong>user3 / user3</strong><br><span style="color:var(--muted)">Meera S · Customer</span></button>
+          <button class="demo-btn" onclick="quickLogin('team1','team1')" style="border-color:var(--accent);"><strong>team1 / team1</strong><br><span style="color:var(--accent)">Support Desk</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders & Tickets Modal -->
+  <div id="accountOverlay" class="overlay" onclick="if(event.target===this) closeAccount()">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="accTitle">My Account</h3>
+        <button class="close-btn" onclick="closeAccount()">×</button>
+      </div>
+      <div class="seg-tabs">
+        <button id="accTabOrders" class="active" onclick="switchAccTab('orders')">My Orders</button>
+        <button id="accTabTickets" onclick="switchAccTab('tickets')">My Tickets</button>
+      </div>
+      <div id="accBody"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    let allProducts = [];
+    let currentUser = null;
+    let authMode = 'login';
+    let activePdpId = 'classic-cold-brew';
+    let cart = JSON.parse(localStorage.getItem('db_cart') || '[]');
+
+    const CAT_IMAGE = {
+      'cold-brew': '/static/images/classic-cold-brew.jpg',
+      'coffee-beans': '/static/images/arabica-beans-250g.jpg',
+      'instant-coffee': '/static/images/instant-classic-100g.jpg',
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Config-driven Offer Banner (smooth marquee, auto-hides outside start_date..end_date)
+    async function loadOffer() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('date') ? '?date=' + encodeURIComponent(params.get('date')) : '';
+      const res = await fetch('/api/offer' + q);
+      const d = await res.json();
+      const el = document.getElementById('offerBanner');
+      if (d.active && d.offer) {
+        let safeText = escapeHtml(d.offer.text);
+        if (d.offer.code) {
+          const safeCode = escapeHtml(d.offer.code);
+          safeText = safeText.replace(safeCode, `<span class="marquee-code">${safeCode}</span>`);
+        }
+        const unit = `<span class="marquee-item">${safeText}<span class="marquee-dot"></span></span>`;
+        // Repeat twice inside a seamless -50% loop so there is never a blank gap
+        el.innerHTML = `<div class="marquee-track">${unit.repeat(4)}${unit.repeat(4)}</div>`;
+        el.style.display = 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
+    // Load products from JSON files via API
+    async function loadProducts() {
+      const res = await fetch('/api/products');
+      const d = await res.json();
+      allProducts = d.products || [];
+
+      renderCategory('cold-brew', 'coldBrewGrid');
+      renderCategory('coffee-beans', 'beansGrid');
+      renderCategory('instant-coffee', 'instantGrid');
+
+      const prodParam = new URLSearchParams(window.location.search).get('product');
+      if (prodParam && allProducts.some(p => p.id === prodParam)) {
+        inspectProduct(prodParam);
+      }
+    }
+
+    function productImgUrl(p) {
+      return `/static/images/${encodeURIComponent(p.id)}.jpg`;
+    }
+
+    function renderCategory(cat, elId) {
+      const items = allProducts.filter(p => p.category === cat);
+      document.getElementById(elId).innerHTML = items.map(p => `
+        <article class="prod-card" data-pid="${escapeHtml(p.id)}" onclick="flipAndOpen(this, '${escapeHtml(p.id)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') flipAndOpen(this, '${escapeHtml(p.id)}')">
+          <div class="prod-media">
+            <img src="${productImgUrl(p)}" onerror="this.onerror=null;this.src='${CAT_IMAGE[p.category] || '/static/images/cold_brew.jpg'}';" alt="${escapeHtml(p.name)}" />
+            <span class="prod-tag">${escapeHtml(p.badge || p.category_label)}</span>
+          </div>
+          <div class="prod-meta">${escapeHtml(p.subtitle)} · ${p.rating} / 5 (${p.review_count})</div>
+          <h3>${escapeHtml(p.name.replace('Daily Brew ', ''))}</h3>
+          <p class="prod-desc">${escapeHtml(p.short_desc)}</p>
+          <div class="prod-bottom">
+            <div class="price-group">
+              <span class="price">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ''}
+            </div>
+            <span class="view-cue">View details →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function flipAndOpen(cardEl, id) {
+      inspectProduct(id);
+      const modal = document.querySelector('#pdpOverlay .modal');
+      if (!cardEl || !modal || !modal.animate) return;
+      // True continuous 180° right-to-left flip while gliding smoothly to center & growing
+      const from = cardEl.getBoundingClientRect();
+      const to = modal.getBoundingClientRect();
+      const dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+      const dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+      const scale = Math.max(0.38, Math.min(0.62, from.width / Math.max(1, to.width)));
+
+      modal.animate(
+        [
+          {
+            transform: `translate(${dx}px, ${dy}px) perspective(1800px) scale(${scale}) rotateY(180deg)`,
+            opacity: 0.25,
+          },
+          {
+            transform: `translate(${dx * 0.45}px, ${dy * 0.45}px) perspective(1800px) scale(${scale + (1 - scale) * 0.5}) rotateY(90deg)`,
+            opacity: 0.78,
+            offset: 0.45,
+          },
+          {
+            transform: `translate(${dx * 0.1}px, ${dy * 0.1}px) perspective(1800px) scale(${scale + (1 - scale) * 0.92}) rotateY(18deg)`,
+            opacity: 0.98,
+            offset: 0.82,
+          },
+          {
+            transform: `translate(0px, 0px) perspective(1800px) scale(1) rotateY(0deg)`,
+            opacity: 1,
+          },
+        ],
+        { duration: 1100, easing: 'cubic-bezier(0.33, 0, 0.2, 1)', fill: 'both' }
+      );
+    }
+
+    function inspectProduct(id) {
+      activePdpId = id;
+      renderPdp(id);
+      const p = allProducts.find(x => x.id === id);
+      if (p) document.getElementById('pdpModalTitle').textContent = p.name;
+      document.getElementById('pdpOverlay').classList.add('open');
+    }
+
+    function closePdp() {
+      document.getElementById('pdpOverlay').classList.remove('open');
+    }
+
+    function renderPdp(id) {
+      const p = allProducts.find(x => x.id === id) || allProducts[0];
+      if (!p) return;
+      const save = p.mrp > p.price ? `Save ₹${p.mrp - p.price}` : '';
+      document.getElementById('pdpContainer').innerHTML = `
+        <div class="pdp-layout">
+          <div class="pdp-photo">
+            <img src="${productImgUrl(p)}" onerror="this.onerror=null;this.src='${CAT_IMAGE[p.category] || '/static/images/cold_brew.jpg'}';" alt="${escapeHtml(p.name)}" />
+          </div>
+          <div class="pdp-info">
+            <span class="eyebrow">${escapeHtml(p.category_label)} · ${escapeHtml(p.caffeine)}</span>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="pdp-sub">${escapeHtml(p.subtitle)} · ${p.rating} / 5 from ${p.review_count} reviews</div>
+            <div class="pdp-price">
+              <span class="now">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="was">MRP ₹${p.mrp}</span>` : ''}
+              ${save ? `<span class="save">${save}</span>` : ''}
+            </div>
+            <p style="color:var(--ink-soft);margin:0 0 22px;">${escapeHtml(p.short_desc)}</p>
+            <button class="btn btn-primary" onclick="addToCart('${escapeHtml(p.id)}')">Add to Bag — ₹${p.price}</button>
+          </div>
+        </div>
+
+        <div class="pdp-benefits">
+          ${p.benefits.map(b => `<div><h4>${escapeHtml(b.title)}</h4><p>${escapeHtml(b.text)}</p></div>`).join('')}
+        </div>
+
+        <div class="pdp-specs">
+          <div><h4>Ingredients</h4><p>${escapeHtml(p.ingredients)}</p></div>
+          <div><h4>How to Serve</h4><p>${escapeHtml(p.how_to_serve)}</p></div>
+        </div>
+
+        <div>
+          <span class="eyebrow" style="margin-bottom:10px;">Frequently Asked</span>
+          ${p.faqs.map(f => `<details class="faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('')}
+        </div>
+
+        <div class="reviews-grid" style="margin-top:34px;">
+          ${p.reviews.map(r => `
+            <div class="rev-item">
+              <blockquote>“${escapeHtml(r.text)}”</blockquote>
+              <div class="rev-by">${escapeHtml(r.author)} · ${escapeHtml(r.city)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Cart & Checkout
+    function toggleChatWidget() {
+      const w = document.getElementById('chatWidget');
+      const frame = document.getElementById('chatWidgetFrame');
+      const isOpen = w.classList.toggle('open');
+      if (isOpen && !frame.src) {
+        frame.src = '/chat?embed=1';
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem('db_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1; else cart.push({ id, qty: 1 });
+      saveCart();
+      showToast('Added to bag.');
+    }
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+    function openCart() { renderCart(); document.getElementById('cartOverlay').classList.add('open'); }
+    function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        box.innerHTML = '<p style="color:var(--muted);text-align:center;margin-top:48px;">Your bag is currently empty.</p>';
+        document.getElementById('cartSummary').innerHTML = '';
+        return;
+      }
+      let subtotal = 0;
+      box.innerHTML = cart.map(item => {
+        const p = allProducts.find(x => x.id === item.id);
+        if (!p) return '';
+        subtotal += p.price * item.qty;
+        return `
+          <div class="cart-row">
+            <div><strong>${escapeHtml(p.name.replace('Daily Brew ', ''))}</strong><br><span style="color:var(--muted);font-size:0.8rem;">₹${p.price}</span></div>
+            <div class="qty-ctrl">
+              <button onclick="changeQty('${escapeHtml(item.id)}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${escapeHtml(item.id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const promo = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+      const discount = promo === 'BREW15' && subtotal >= 499 ? Math.round(subtotal * 0.15) : 0;
+      const total = subtotal - discount;
+      document.getElementById('cartSummary').innerHTML = `
+        Subtotal: <strong>₹${subtotal}</strong>
+        ${discount ? `<br><span style="color:var(--green);">BREW15 discount: −₹${discount}</span>` : ''}
+        <br>Total: <strong style="font-size:1.05rem;">₹${total}</strong>
+      `;
+    }
+
+    async function placeOrder() {
+      if (cart.length === 0) { showToast('Your bag is empty.'); return; }
+      if (!currentUser) { closeCart(); openAuth(); showToast('Please sign in to place an order.'); return; }
+      if (currentUser.role === 'team') { showToast('Use a customer account (user1–user3) to place orders.'); return; }
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cart,
+          pincode: document.getElementById('pinInput').value.trim(),
+          promo_code: document.getElementById('promoInput').value.trim(),
+        }),
+      });
+      const d = await res.json();
+      if (!res.ok) { showToast(d.error || 'Could not place order.'); return; }
+      cart = [];
+      saveCart();
+      closeCart();
+      showToast(`Order ${d.order.order_id} placed.`);
+      openMyAccount('orders');
+    }
+
+    // Auth
+    async function loadMe() {
+      const res = await fetch('/api/auth/me');
+      const d = await res.json();
+      currentUser = d.user;
+      const slot = document.getElementById('authSlot');
+      if (!currentUser) {
+        slot.innerHTML = `<button class="btn btn-primary" style="padding:8px 14px;font-size:11px;" onclick="openAuth()">Sign In</button>`;
+      } else if (currentUser.role === 'team') {
+        slot.innerHTML = `
+          <a href="/support" class="btn btn-primary" style="padding:8px 14px;font-size:11px;">Support Desk</a>
+          <button class="icon-btn" onclick="logout()">Logout</button>
+        `;
+      } else {
+        slot.innerHTML = `
+          <button class="icon-btn" onclick="openMyAccount('orders')" title="My Orders">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span>My Orders</span>
+          </button>
+          <button class="icon-btn" onclick="openMyAccount('tickets')">${escapeHtml(currentUser.full_name)}</button>
+          <button class="icon-btn" onclick="logout()">Logout</button>
+        `;
+      }
+    }
+    function openAuth() { document.getElementById('authOverlay').classList.add('open'); }
+    function closeAuth() { document.getElementById('authOverlay').classList.remove('open'); }
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('authTabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('authTabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('signupFields').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Sign In' : 'Create Account';
+      document.getElementById('authErr').textContent = '';
+    }
+    async function quickLogin(u, p) {
+      setAuthMode('login');
+      document.getElementById('authUser').value = u;
+      document.getElementById('authPass').value = p;
+      await submitAuth();
+    }
+    async function submitAuth() {
+      const username = document.getElementById('authUser').value.trim();
+      const password = document.getElementById('authPass').value;
+      const url = authMode === 'login' ? '/api/auth/login' : '/api/auth/signup';
+      const payload = authMode === 'login'
+        ? { username, password }
+        : { username, password, full_name: document.getElementById('suName').value.trim(), phone: document.getElementById('suPhone').value.trim() };
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const d = await res.json();
+      if (!res.ok) { document.getElementById('authErr').textContent = d.error || 'Authentication failed.'; return; }
+      closeAuth();
+      await loadMe();
+      if (d.user.role === 'team') window.location.href = '/support';
+      else showToast(`Welcome back, ${d.user.full_name}.`);
+    }
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      currentUser = null;
+      await loadMe();
+      showToast('Signed out.');
+    }
+
+    // My Orders & Tickets
+    async function openMyAccount(tab = 'orders') {
+      if (!currentUser) { openAuth(); return; }
+      if (currentUser.role === 'team') { window.location.href = '/support'; return; }
+      document.getElementById('accTitle').textContent = currentUser.full_name;
+      document.getElementById('accountOverlay').classList.add('open');
+      await switchAccTab(tab);
+    }
+    function closeAccount() { document.getElementById('accountOverlay').classList.remove('open'); }
+    async function switchAccTab(tab) {
+      document.getElementById('accTabOrders').classList.toggle('active', tab === 'orders');
+      document.getElementById('accTabTickets').classList.toggle('active', tab === 'tickets');
+      const body = document.getElementById('accBody');
+      body.innerHTML = '<p style="color:var(--muted);">Loading…</p>';
+      if (tab === 'orders') {
+        const d = await (await fetch('/api/my-orders')).json();
+        if (!d.orders || d.orders.length === 0) { body.innerHTML = '<p style="color:var(--muted);">No orders yet.</p>'; return; }
+        body.innerHTML = d.orders.map(o => `
+          <div style="border-top:1px solid var(--line);padding:12px 0;font-size:0.88rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${escapeHtml(o.order_id)}</strong>
+              <div>
+                ${o.is_delayed ? `<span class="badge b-open" style="margin-right:4px;">Delayed ${o.age_days}d</span>` : ''}
+                <span class="badge ${o.status==='delivered'?'b-resolved':o.status==='returned'?'b-open':'b-blue'}">${escapeHtml(o.status)}</span>
+              </div>
+            </div>
+            <div style="margin:4px 0;">${escapeHtml(o.items)} · <strong>₹${o.total}</strong></div>
+            <div style="color:var(--muted);font-size:0.8rem;">${escapeHtml(o.created_at.slice(0,10))} · Pincode ${escapeHtml(o.pincode || '—')} · ${escapeHtml(o.courier || 'Preparing dispatch')} ${escapeHtml(o.awb || '')}</div>
+          </div>
+        `).join('');
+      } else {
+        const d = await (await fetch('/api/my-tickets')).json();
+        if (!d.tickets || d.tickets.length === 0) { body.innerHTML = '<p style="color:var(--muted);">No tickets yet. Visit Brew Buddy Chat to raise one.</p>'; return; }
+        body.innerHTML = d.tickets.map(t => {
+          const isRes = t.status === 'resolved' || t.status === 'closed';
+          return `
+            <div style="border-top:1px solid var(--line);padding:12px 0;font-size:0.88rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong>${escapeHtml(t.ticket_id)} ${t.order_id ? '· ' + escapeHtml(t.order_id) : ''}</strong>
+                <span class="badge ${isRes?'b-resolved':'b-open'}">${isRes?'resolved':'open'}</span>
+              </div>
+              ${t.messages.map(m => `<div style="padding:7px 10px;margin-top:4px;background:${m.sender==='support'?'#EBF4EE':'#F3ECE2'};"><strong>${m.sender==='support'?'Support':'You'}:</strong> ${escapeHtml(m.body)}</div>`).join('')}
+            </div>
+          `;
+        }).join('') + `<div style="margin-top:14px;"><a href="/chat" class="btn btn-primary">Open Full Chat</a></div>`;
+      }
+    }
+
+    saveCart();
+    loadOffer();
+    loadProducts();
+    loadMe().then(() => {
+      const lp = new URLSearchParams(window.location.search).get('login');
+      if (lp === 'team' && (!currentUser || currentUser.role !== 'team')) openAuth();
+      else if (lp === '1' && !currentUser) openAuth();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "id": "dark-roast-beans-250g",
+  "category": "coffee-beans",
+  "category_label": "Coffee Beans",
+  "name": "Daily Brew Dark Roast Beans",
+  "subtitle": "250 g · Bold Cocoa & Caramel",
+  "price": 419,
+  "mrp": 469,
+  "badge": "Bold",
+  "rating": 4.8,
+  "review_count": 152,
+  "caffeine": "~110–125 mg per cup",
+  "short_desc": "Rich, full-bodied dark roast crafted for milk-based coffees, Moka pot mornings, and espresso lovers.",
+  "accent_color": "#2b190f",
+  "benefits": [
+    {
+      "title": "Deep Cocoa Body",
+      "text": "Cuts cleanly through hot or cold milk with notes of smoky caramel and dark chocolate."
+    },
+    {
+      "title": "Low Sharpness",
+      "text": "Extended roast profile tames acidity for a velvety, lingering finish."
+    },
+    {
+      "title": "Freshness Valve Bag",
+      "text": "One-way valve keeps roasted aromas locked inside up to 6 months unopened."
+    }
+  ],
+  "ingredients": "100% roasted Arabica coffee beans. Vegan, gluten-free, zero additives.",
+  "how_to_serve": "Best in Moka pot or espresso machine using a fine-medium grind, paired with steamed milk.",
+  "faqs": [
+    {
+      "q": "Is Dark Roast bitter?",
+      "a": "No—it is bold and cocoa-forward rather than burnt or harsh."
+    },
+    {
+      "q": "Good for milk coffees?",
+      "a": "Yes! Specifically roasted to stand out in lattes, cappuccinos, and iced coffees."
+    },
+    {
+      "q": "Storage instructions?",
+      "a": "Store airtight away from sunlight; finish within 4 weeks of opening."
+    },
+    {
+      "q": "Grind size options?",
+      "a": "Available as Whole Bean, Coarse, Medium, or Fine."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Manish P.",
+      "rating": 5,
+      "city": "Delhi",
+      "text": "My Moka pot finally pulls thick, café-style coffee at home."
+    },
+    {
+      "author": "Aditi S.",
+      "rating": 5,
+      "city": "Mumbai",
+      "text": "Rich dark chocolate notes without any smoky bitterness."
+    },
+    {
+      "author": "Rahul V.",
+      "rating": 4,
+      "city": "Kolkata",
+      "text": "Perfect with oat milk for morning flat whites."
+    }
+  ]
+}

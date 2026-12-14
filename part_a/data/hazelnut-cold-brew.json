@@ -1,0 +1,69 @@
+{
+  "id": "hazelnut-cold-brew",
+  "category": "cold-brew",
+  "category_label": "Cold Brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "subtitle": "200 ml × 6 pack · Ready to Drink",
+  "price": 570,
+  "mrp": 630,
+  "badge": "Fan Favourite",
+  "rating": 4.9,
+  "review_count": 198,
+  "caffeine": "~145 mg per bottle",
+  "short_desc": "Our signature 16-hour cold brew infused with warm, roasted hazelnut aroma—unsweetened and silky smooth.",
+  "accent_color": "#6b442a",
+  "benefits": [
+    {
+      "title": "Natural Hazelnut Aroma",
+      "text": "Roasted nutty notes with zero artificial sweeteners or syrupy aftertaste."
+    },
+    {
+      "title": "Pairs With Any Milk",
+      "text": "Tastes like a café hazelnut iced latte when splashed with oat, almond, or dairy milk."
+    },
+    {
+      "title": "Low-Acid & Smooth",
+      "text": "16-hour cold steeping keeps every sip mellow and naturally sweet."
+    }
+  ],
+  "ingredients": "Filtered water, 100% roasted Arabica coffee, natural hazelnut flavouring. Allergen note: processed in a facility that handles nut flavourings.",
+  "how_to_serve": "Pour chilled over ice. Add 80 ml cold oat or almond milk for a creamy café-style hazelnut latte.",
+  "faqs": [
+    {
+      "q": "Is Hazelnut Cold Brew sweetened?",
+      "a": "No—it has zero added sugar. You get pure roasted hazelnut aroma without extra calories."
+    },
+    {
+      "q": "How much caffeine does it have?",
+      "a": "Each 200 ml bottle contains about 145 mg of caffeine."
+    },
+    {
+      "q": "Does it contain real nut allergens?",
+      "a": "It uses natural hazelnut flavouring and is made in a facility handling nut flavourings—check the label if you have severe nut allergies."
+    },
+    {
+      "q": "How should I store it?",
+      "a": "Keep refrigerated at 2–6°C. Once opened, enjoy within 7 days."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Kavya N.",
+      "rating": 5,
+      "city": "Hyderabad",
+      "text": "That roasted hazelnut smell the second you open the bottle is unreal!"
+    },
+    {
+      "author": "Arjun T.",
+      "rating": 5,
+      "city": "Delhi",
+      "text": "Zero sugar yet tastes dessert-like with oat milk over ice."
+    },
+    {
+      "author": "Sneha P.",
+      "rating": 5,
+      "city": "Chennai",
+      "text": "My second subscription box already. Definitely the best flavour in the range."
+    }
+  ]
+}

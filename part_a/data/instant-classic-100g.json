@@ -1,0 +1,69 @@
+{
+  "id": "instant-classic-100g",
+  "category": "instant-coffee",
+  "category_label": "Instant Coffee",
+  "name": "Daily Brew Instant Coffee Classic",
+  "subtitle": "100 g Glass Jar · ~50 Cups",
+  "price": 249,
+  "mrp": 299,
+  "badge": "Value Pick",
+  "rating": 4.8,
+  "review_count": 421,
+  "caffeine": "~60 mg per cup",
+  "short_desc": "Smooth, freeze-dried 100% pure coffee that dissolves effortlessly in hot or cold water—no chicory, no bitterness.",
+  "accent_color": "#5d3a24",
+  "benefits": [
+    {
+      "title": "100% Pure Coffee",
+      "text": "Zero chicory, zero added sugar, and smooth aroma from every spoonful."
+    },
+    {
+      "title": "Hot or Iced in 10 Seconds",
+      "text": "Stir 1.5 tsp into 150 ml warm water—or dissolve first for instant iced lattes."
+    },
+    {
+      "title": "Reusable Glass Jar",
+      "text": "Airtight glass packaging preserves aroma and makes up to 50 café-smooth cups."
+    }
+  ],
+  "ingredients": "100% pure soluble coffee (freeze-dried Arabica blend). Vegan, gluten-free.",
+  "how_to_serve": "Hot: 1.5 tsp (2 g) in 150 ml water at 85–90°C. Iced: dissolve 2 tsp in 30 ml warm water, add cold milk and ice.",
+  "faqs": [
+    {
+      "q": "How much caffeine per cup?",
+      "a": "One cup of Daily Brew Classic Instant has about 60 mg of caffeine."
+    },
+    {
+      "q": "Does it contain chicory?",
+      "a": "No—100% pure coffee."
+    },
+    {
+      "q": "Why does my instant coffee clump?",
+      "a": "Always use a completely dry spoon and close the lid tightly away from steam."
+    },
+    {
+      "q": "How many cups per 100 g jar?",
+      "a": "Roughly 50 cups."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Shreya T.",
+      "rating": 5,
+      "city": "Bengaluru",
+      "text": "Tastes shockingly close to fresh brew for an instant coffee!"
+    },
+    {
+      "author": "Nikhil R.",
+      "rating": 5,
+      "city": "Noida",
+      "text": "Love that there’s zero chicory. Makes killer iced coffee in 30 seconds."
+    },
+    {
+      "author": "Tanvi K.",
+      "rating": 5,
+      "city": "Jaipur",
+      "text": "My desk staple every afternoon. Glass jar looks super classy too."
+    }
+  ]
+}

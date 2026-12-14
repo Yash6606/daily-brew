@@ -1,0 +1,69 @@
+{
+  "id": "vanilla-cold-brew",
+  "category": "cold-brew",
+  "category_label": "Cold Brew",
+  "name": "Daily Brew Vanilla Cold Brew",
+  "subtitle": "200 ml × 6 pack · Ready to Drink",
+  "price": 570,
+  "mrp": 630,
+  "badge": "Smooth",
+  "rating": 4.7,
+  "review_count": 144,
+  "caffeine": "~145 mg per bottle",
+  "short_desc": "Velvety 100% Arabica cold brew rounded off with subtle natural vanilla notes—zero sugar, zero guilt.",
+  "accent_color": "#8b6239",
+  "benefits": [
+    {
+      "title": "Subtle Vanilla Finish",
+      "text": "Balanced natural vanilla extract without overpowering the rich Arabica body."
+    },
+    {
+      "title": "Only ~5 kcal Per Bottle",
+      "text": "All the café indulgence with zero added sugar and zero dairy."
+    },
+    {
+      "title": "Ready In Seconds",
+      "text": "Keep chilled in your fridge for instant iced coffee anytime."
+    }
+  ],
+  "ingredients": "Filtered water, 100% roasted Arabica coffee, natural vanilla extract. Vegan, gluten-free.",
+  "how_to_serve": "Best enjoyed chilled over ice. Try adding a dash of cinnamon or chilled milk.",
+  "faqs": [
+    {
+      "q": "Does Vanilla Cold Brew taste artificial?",
+      "a": "Not at all—we use natural vanilla extract for a subtle, clean aroma."
+    },
+    {
+      "q": "How much caffeine per bottle?",
+      "a": "Approximately 145 mg per 200 ml bottle."
+    },
+    {
+      "q": "Is it vegan?",
+      "a": "Yes—100% plant-based with no dairy."
+    },
+    {
+      "q": "Shelf life after opening?",
+      "a": "Finish within 7 days while refrigerated at 2–6°C."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Riya D.",
+      "rating": 5,
+      "city": "Mumbai",
+      "text": "Light, smooth, and comforting. My go-to afternoon pick-me-up."
+    },
+    {
+      "author": "Siddharth B.",
+      "rating": 4,
+      "city": "Bengaluru",
+      "text": "Subtle vanilla—not overly sweet like canned coffees."
+    },
+    {
+      "author": "Pooja G.",
+      "rating": 5,
+      "city": "Ahmedabad",
+      "text": "Tastes amazing poured over ice with a splash of cold milk."
+    }
+  ]
+}

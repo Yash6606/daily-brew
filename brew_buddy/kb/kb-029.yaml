@@ -1,0 +1,3 @@
+- id: kb-029
+  topic: orders
+  text: If an order stays 'shipped' for more than 7 days without delivery, our support team flags it as delayed and escalates with the courier.

@@ -1,0 +1,12 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-10T14:20:00,chatbot,Still waiting for my cold brew DB10231! Please check urgently.,open
+T504,9876500033,2026-12-11T09:45:00,phone,Called earlier regarding returned order DB10234 refund status.,open
+T505,9876501001,2026-12-12T10:05:00,website,Can I change my delivery address before dispatch?,open
+T506,9876501005,2026-12-09T16:30:00,whatsapp,One bottle in my 6-pack arrived leaking.,in_progress
+T507,9876501010,2026-12-08T11:15:00,email,Need GST invoice for my office order.,resolved
+T508,9876501012,2026-12-12T18:10:00,chatbot,"Order delayed more than a week, please escalate.",open
+T509,9876501012,2026-12-13T09:10:00,whatsapp,Following up again—no tracking update since last week!,open
+T510,9876501020,2026-12-11T15:00:00,website,Received wrong grind size for Arabica beans.,open
+T511,9876500022,2026-11-28T13:00:00,email,"Loved the beans, thank you!",closed

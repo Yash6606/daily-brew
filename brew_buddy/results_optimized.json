@@ -1,0 +1,233 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain. Enjoy it chilled or over ice.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-002",
+      "kb-008",
+      "kb-001"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 359,
+    "output_tokens": 62,
+    "latency_s": 1.85
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "After opening, keep your Daily Brew cold brew refrigerated and finish it within 7 days.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-008",
+      "kb-013"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 361,
+    "output_tokens": 39,
+    "latency_s": 1.5
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not sure, but it’s best to check with your doctor before drinking coffee during pregnancy.",
+    "model_used": "openai/gpt-oss-120b",
+    "route_reason": "medical/health-safety",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-006",
+      "kb-007"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 349,
+    "output_tokens": 41,
+    "latency_s": 1.0
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink your cold brew?",
+    "answer": "Since you have a heart condition and are on blood‑pressure medication, it’s best to consult your doctor before drinking our cold brew. Our beverages are food, not medicine, and we can’t give medical advice.",
+    "model_used": "openai/gpt-oss-120b",
+    "route_reason": "medical/health-safety",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-008",
+      "kb-021"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 379,
+    "output_tokens": 76,
+    "latency_s": 1.18
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I don't know about that—I can only help you with **Daily Brew coffee**, brewing tips, storage, caffeine, offers, or orders!",
+    "model_used": "rule-based (no LLM)",
+    "route_reason": "off-topic (no KB match)",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0046
+  },
+  {
+    "question": "My cold brew bottle arrived leaking everywhere and nobody is replying to my messages!",
+    "answer": "I'm really sorry for the trouble with your order! I've skipped the bot queue so our support team can resolve this quickly. Click **Raise a Ticket** below to share your order ID, phone number, and issue description—we'll give you a Ticket ID right away and reply in your **My Tickets** section.",
+    "model_used": "rule-based (no LLM)",
+    "route_reason": "order/complaint handover",
+    "retrieved_ids": [],
+    "action": "raise_ticket",
+    "cache_hit": false,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0001
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold brew stays good for about 7 days after opening if kept refrigerated at 2–6 °C. Make sure to seal it tightly and use it within that period.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-011",
+      "kb-008"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 351,
+    "output_tokens": 57,
+    "latency_s": 0.88
+  },
+  {
+    "question": "mera order kab tak aayega?",
+    "answer": "I'm really sorry for the trouble with your order! I've skipped the bot queue so our support team can resolve this quickly. Click **Raise a Ticket** below to share your order ID, phone number, and issue description—we'll give you a Ticket ID right away and reply in your **My Tickets** section.",
+    "model_used": "rule-based (no LLM)",
+    "route_reason": "order/complaint handover",
+    "retrieved_ids": [],
+    "action": "raise_ticket",
+    "cache_hit": false,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "Do you sell matcha powder?",
+    "answer": "We don’t sell matcha powder—Daily Brew offers only coffee products.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-022",
+      "kb-025",
+      "kb-017"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 365,
+    "output_tokens": 36,
+    "latency_s": 0.92
+  },
+  {
+    "question": "How much caffeine is in one 200 ml bottle of cold brew vs instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine, while a cup of our instant coffee has roughly 60 mg.",
+    "model_used": "openai/gpt-oss-120b",
+    "route_reason": "multi-part query",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-005",
+      "kb-014",
+      "kb-015"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 359,
+    "output_tokens": 51,
+    "latency_s": 1.05
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6 pack?",
+    "answer": "The Daily Brew Classic Cold Brew 6‑pack is ₹540 (MRP ₹600).",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-018",
+      "kb-024",
+      "kb-017"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 426,
+    "output_tokens": 52,
+    "latency_s": 0.97
+  },
+  {
+    "question": "Can I use coupon code BREW15 on a ₹600 order?",
+    "answer": "Yes, you can use the coupon code BREW15 on a ₹600 order for a flat 15% discount. Remember, only one coupon code is allowed per order.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-023",
+      "kb-025",
+      "kb-024"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 350,
+    "output_tokens": 68,
+    "latency_s": 0.97
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I'm really sorry for the trouble with your order! I've skipped the bot queue so our support team can resolve this quickly. Click **Raise a Ticket** below to share your order ID, phone number, and issue description—we'll give you a Ticket ID right away and reply in your **My Tickets** section.",
+    "model_used": "rule-based (no LLM)",
+    "route_reason": "order/complaint handover",
+    "retrieved_ids": [],
+    "action": "raise_ticket",
+    "cache_hit": false,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "Can I get an update on my existing ticket T501?",
+    "answer": "You can check live updates, status changes, and replies from our support team directly in the **My Tickets** section above—no need to wait! Just enter your phone number there to see all your tickets.",
+    "model_used": "rule-based (no LLM)",
+    "route_reason": "existing ticket update",
+    "retrieved_ids": [],
+    "action": "open_my_tickets",
+    "cache_hit": false,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+  },
+  {
+    "question": "Are Daily Brew black cold brew bottles vegan and sugar-free?",
+    "answer": "Yes, Daily Brew black cold brew bottles are 100 % vegan, dairy‑free, gluten‑free, and sugar‑free.",
+    "model_used": "openai/gpt-oss-20b",
+    "route_reason": "simple factual lookup",
+    "retriever": "hybrid (bm25+faiss)",
+    "retrieved_ids": [
+      "kb-021",
+      "kb-008",
+      "kb-011"
+    ],
+    "action": null,
+    "cache_hit": false,
+    "input_tokens": 366,
+    "output_tokens": 46,
+    "latency_s": 0.97
+  }
+]
