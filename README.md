@@ -9,6 +9,8 @@ A complete, integrated D2C specialty coffee platform combining **all three parts
 
 ## Run It in Under 5 Minutes
 
+Everything (`kb-001`–`kb-030`, `kb.index`, `orders.csv`, `tickets.csv`, product JSONs, and images) is **already set up in the repo**, and `python app.py` automatically creates and seeds SQLite (`part_c/daily_brew.db`) with demo accounts on first launch.
+
 ```bash
 # 1. Install minimal dependencies (no PyTorch — fastembed uses lightweight ONNX)
 pip install -r requirements.txt
@@ -17,19 +19,22 @@ pip install -r requirements.txt
 copy .env.example .env
 # Edit .env and set GROQ_API_KEY=gsk_... (free at https://console.groq.com/keys)
 
-# 3. Rebuild data anytime (already generated & committed for instant startup)
-python brew_buddy/build_kb.py      # Curated 30 KB entries (kb-001..kb-030)
-python brew_buddy/vector_store.py  # Pre-built FAISS index (kb.index, 45 KB)
-python part_c/seed_data.py         # 1,000 orders (dynamically flagged >7d delayed) + tickets CSVs
-python part_c/db.py                # Indexed SQLite DB + demo accounts & tickets
-
-# 4. Run the unified web app
+# 3. Start the app — that's it!
 python app.py
 # Storefront (Part A)      : http://127.0.0.1:5000/
 # Brew Buddy Full Chat     : http://127.0.0.1:5000/chat  (also popup inside /)
 # Support Desk (Part C)    : http://127.0.0.1:5000/support  (requires team1 login)
+```
 
-# 5. Re-run Part B benchmark (requires GROQ_API_KEY)
+**Optional — only run these if you want to rebuild the data/index or re-run the benchmark yourself:**
+
+```bash
+python brew_buddy/build_kb.py      # Rebuild curated 30 KB entries (kb-001..kb-030)
+python brew_buddy/vector_store.py  # Rebuild pre-built FAISS index (kb.index, 45 KB)
+python part_c/seed_data.py         # Regenerate 1,000 orders + tickets CSVs
+python part_c/db.py                # Rebuild indexed SQLite DB + demo accounts & tickets
+
+# Re-run Part B benchmark (requires GROQ_API_KEY)
 python brew_buddy/baseline.py
 python brew_buddy/optimized.py
 python brew_buddy/evaluate.py
