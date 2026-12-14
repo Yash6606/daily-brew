@@ -405,7 +405,7 @@
     <div class="stats">
       <div class="stat-card"><div class="stat-label">Total Orders (SQLite)</div><div class="stat-val" id="stOrders">—</div></div>
       <div class="stat-card"><div class="stat-label">Open Chatbot Tickets</div><div class="stat-val" id="stOpen">—</div></div>
-      <div class="stat-card"><div class="stat-label">High Priority (2+ Open)</div><div class="stat-val red" id="stMulti">—</div></div>
+      <div class="stat-card"><div class="stat-label">High Priority (&gt;1 Open)</div><div class="stat-val red" id="stMulti">—</div></div>
     </div>
 
     <!-- Dedicated Desk Section Tabs -->
@@ -481,7 +481,7 @@
         <div class="filters">
           <button class="filter-pill active" data-f="open" onclick="setFilter('open')">Open</button>
           <button class="filter-pill" data-f="resolved" onclick="setFilter('resolved')">Resolved</button>
-          <button class="filter-pill" data-f="high_priority" onclick="setFilter('high_priority')">🔥 2+ Open</button>
+          <button class="filter-pill" data-f="high_priority" onclick="setFilter('high_priority')">🔥 &gt;1 Open</button>
           <button class="filter-pill" data-f="delayed" onclick="setFilter('delayed')">⚠ Delayed</button>
         </div>
         <div id="queueList" class="queue-list"></div>

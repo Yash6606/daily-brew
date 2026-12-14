@@ -125,7 +125,7 @@ Shows "Raise a Ticket" button -> Customer enters Order ID & issue
    │
    ▼  Saved to SQLite (tickets + ticket_messages, status = 'open')
 Ticket appears in /support -> "Chatbot Tickets" tab (team1 login required)
-   │  • Auto-flags: High Priority (2+ Open Tickets) & Delayed (>7d Shipped)
+   │  • Auto-flags: High Priority (>1 Open Ticket) & Delayed (>7d Shipped)
    │  • Auto-links any DBxxxxx order ID mentioned in the message
    │  • Pre-fills editable Suggested Reply from order status (NO LLM used)
    ▼
